@@ -1,6 +1,6 @@
 // 서당 동행 샘플 서비스 워커: 화면 파일을 캐시해 오프라인에서도 열리게 한다.
 // 결제(토스)와 다른 도메인 요청은 캐시하지 않고 항상 네트워크로 보낸다.
-const CACHE = 'seodang-shell-v3';
+const CACHE = 'seodang-shell-v4';
 const SHELL = ['./', './seodang_toss_v2.html', './index.html', './manifest.webmanifest', './icon.svg', './logo.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
