@@ -1721,7 +1721,7 @@ function calTitle(){const d=S.calDate,m=S.calMode;
   return kDate(d)+(d===today()?' · 오늘':'');}
 // 미니달력: 달력 제목을 누르면 열린다 (PC는 제목 아래, 휴대폰은 아래에서). S.mini = 보고 있는 달 'YYYY-MM'
 const addMonth=(ym,n)=>new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7)-1+n,1)).toISOString().slice(0,7);
-const miniDays=ym=>{const st=wkStart(ym+'-01');return [...Array(42)].map((_,i)=>addDays(st,i))};
+const miniDays=ym=>{const last=addDays(wkStart(addDays(addMonth(ym,1)+'-01',-1)),6),r=[];for(let d=wkStart(ym+'-01');d<=last;d=addDays(d,1))r.push(d);return r}; // 그 달이 들어가는 주만 (보통 5줄)
 function miniCal(rooms){
   const ym=S.mini, t=today(), ids=new Set(rooms.map(r=>r.id)), ok=new Set(), wait=new Set();
   S.bookings.forEach(b=>{if(ids.has(b.roomId)&&calLive(b))(b.status==='요청'?wait:ok).add(b.date)});
