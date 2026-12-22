@@ -570,30 +570,28 @@ details.accts code{font-family:inherit;font-weight:700;color:var(--ink);min-widt
 .hslides{display:grid}
 .hslide.hero{grid-area:1/1;padding:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
 .hslide.hero.on{opacity:1;visibility:visible}
-.hero .eyebrow.ad{background:var(--warn-soft);color:var(--warn-text)}
-.hero .eyebrow.ad b{background:var(--warn-text);color:#fff;border-radius:6px;padding:1px 6px;font-size:11.5px}
-.adnote{font-size:12.5px!important;color:var(--mute)!important;margin:14px 0 0!important}
+.hslide.hero.is-ad{display:block;align-self:center}
+.adbox{display:block;width:100%;padding:0;border:0;background:none;font:inherit;text-align:left;color:inherit;text-decoration:none}
+button.adbox,a.adbox{cursor:pointer}
+.adbox img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;background:var(--surface);border-radius:var(--r-lg)}
+.adcap{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--sub);min-width:0}
+.adcap .b{flex:none}.adcap .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adcap b.t{color:var(--ink)}
+.adcap .go{display:inline-flex;align-items:center;gap:4px;margin-left:auto;flex:none;font-weight:700;color:var(--accent-d)}.adcap svg{width:16px;height:16px}
+@media(max-width:560px){.adbox img{aspect-ratio:4/3}.adcap .adv{display:none}}
+/* 광고 관리(관리자) */
+.adlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.adlist li{display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.adlist img{display:block;width:210px;aspect-ratio:3/1;object-fit:contain;background:var(--surface);border-radius:var(--r-sm)}
+.adlist .inf{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.adlist .off img{opacity:.45}
+.adimg{display:block;margin-top:8px;border:1px dashed var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.adimg[hidden]{display:none}.adlab{display:flex;align-items:center;gap:6px}.adimg img{display:block;width:100%;object-fit:contain}.adimg.pc img{aspect-ratio:3/1}.adimg.mobile img{aspect-ratio:4/3;max-width:320px;margin:0 auto}
+@media(max-width:820px){.adlist li{grid-template-columns:minmax(0,1fr)}.adlist img{width:100%}}
 .hvis{min-width:0}
-.books{position:relative;height:320px;background:var(--bg);border-radius:var(--r-lg);display:flex;align-items:flex-end;justify-content:center;padding:0 24px 40px;overflow:hidden}
-.book{position:relative;width:128px;height:176px;border-radius:6px 14px 14px 6px;padding:16px 14px;color:#fff;font-weight:800;font-size:16px;line-height:1.3;box-shadow:0 14px 28px rgba(25,31,40,.2),inset 7px 0 0 rgba(0,0,0,.14);display:flex;flex-direction:column}
-.book small{font-size:11px;font-weight:600;opacity:.75;margin-bottom:6px}
-.book b{margin-top:auto;font-size:40px;line-height:1;align-self:flex-end;opacity:.9}
-.book:nth-child(3){background:var(--accent);transform:rotate(-7deg) translateX(22px)}
-.book:nth-child(4){background:var(--ink);z-index:2;width:140px;height:196px;transform:translateY(-10px)}
-.book:nth-child(5){background:var(--ok);transform:rotate(7deg) translateX(-22px)}
-.books .price{position:absolute;top:22px;right:22px;background:var(--bad);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
-.books .price s{opacity:.7;font-weight:500;margin-right:4px}
-.books .perk{position:absolute;top:22px;left:22px;display:inline-flex;align-items:center;gap:6px;background:var(--surface);color:var(--sub);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
-.books .perk svg{width:16px;height:16px;color:var(--accent)}
 .ccard{background:var(--bg);border-radius:var(--r-lg);padding:28px}
 .ccard>b{display:block;font-size:18px;color:var(--ink)}
 .ccard ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .ccard li{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:var(--r-sm);padding:12px 14px;font-weight:600;font-size:14.5px}
 .ccard li svg{color:var(--ok);width:20px;height:20px;flex:none}
-.minibooks{align-items:center;gap:6px;margin:-8px 0 18px}
-.minibooks i{width:34px;height:46px;border-radius:3px 7px 7px 3px;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800;background:var(--accent)}
-.minibooks i:nth-child(2){background:var(--ink)}.minibooks i:nth-child(3){background:var(--ok)}
-.minibooks span{margin-left:6px;font-weight:800;color:var(--bad-text);font-size:14px}
 .hctl{display:flex;align-items:center;gap:4px;margin-top:24px}
 .hdots{display:flex;align-items:center}
 .hdots button{border:0;background:none;padding:10px 4px;cursor:pointer;display:grid}
@@ -612,7 +610,6 @@ details.accts code{font-family:inherit;font-weight:700;color:var(--ink);min-widt
 @media(max-width:820px){
  .hcar{padding:24px 0 0}
  .hslide.hero{gap:0;align-content:start}
- .minibooks{display:flex!important}
  .hctl{margin-top:16px}
  .hlive{margin-top:16px}
 }
@@ -835,13 +832,13 @@ const TAB_ICON = {home:'house',req:'file-plus',find:'search',prog:'activity',pay
 const ic = (n,extra='') => `<i data-lucide="${n}" ${extra}></i>`;
 
 const S = { loginErr:'', user:null, pub:'home', suRole:'academy', tab:null, flash:'', flashType:'', f:{subject:'',grade:'',region:''}, selT:null,
-  academies:[], accounts:[], teachers:[], requests:[], matches:[], complaints:[], logs:[], purchases:[], memberships:[], clubEvents:[], clubApply:[], notices:[], inquiries:[], notiRead:{}, next:'', sub:null,
+  academies:[], accounts:[], teachers:[], requests:[], matches:[], complaints:[], logs:[], purchases:[], memberships:[], clubEvents:[], clubApply:[], notices:[], ads:[], inquiries:[], notiRead:{}, next:'', sub:null,
   cm:{club:'academy',month:'',sel:null,edit:null}, // 관리자 클럽 관리 화면 상태 (선택한 클럽·달·프로그램, 등록/수정 중인 프로그램)
   checkout:null, customerKey:'', cfg:{clientKey:'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm',price:5000} };
 const BASE_URL = location.href.split(/[?#]/)[0]; // 결제 후 돌아올 주소(이 페이지)
 
 // ---------- 저장(결제창에서 돌아와도 화면 상태 유지) ----------
-const STORE_KEY='sdh-toss-sample-v21';
+const STORE_KEY='sdh-toss-sample-v22';
 // 서버 모드에서 받은 학원·강사(가린 이름 포함)는 저장하지 않고 샘플을 저장한다 (workSync 참고)
 const WK={sample:null};
 // 서버에서는 화면 위치만 남긴다: 회원·학생 자료는 켤 때마다 서버에서 다시 받으므로 브라우저에 두지 않는다
@@ -849,7 +846,7 @@ function save(){if(API.srv){try{sessionStorage.setItem(STORE_KEY,JSON.stringify(
  try{sessionStorage.setItem(STORE_KEY,JSON.stringify({user:S.user,tab:S.tab,f:S.f,customerKey:S.customerKey,
   academies:WK.sample?WK.sample.academies:S.academies,accounts:S.accounts,
   teachers:(WK.sample?WK.sample.teachers:S.teachers).map(t=>({...t,docs:(t.docs||[]).map(d=>({...d,url:''}))})),requests:WK.sample?WK.sample.requests:S.requests,matches:WK.sample?WK.sample.matches:S.matches,complaints:WK.sample&&WK.sample.complaints||S.complaints,logs:S.logs,purchases:WK.sample&&WK.sample.purchases||S.purchases,memberships:WK.sample&&WK.sample.memberships||S.memberships,clubEvents:WK.sample&&WK.sample.clubEvents||S.clubEvents,clubApply:WK.sample&&WK.sample.clubApply||S.clubApply,cm:S.cm,notices:S.notices,inquiries:S.inquiries,notiRead:S.notiRead,sub:S.sub,
-  branches:S.branches,rooms:S.rooms,bookings:S.bookings,classes:S.classes,students:S.students,attendance:S.attendance,lessonReqs:(S.lessonReqs||[]).filter(r=>!r.server),branchMembers:S.branchMembers,grades:S.grades,invites:API.on?[]:S.invites||[]}))}catch(e){}}
+  branches:S.branches,rooms:S.rooms,bookings:S.bookings,classes:S.classes,students:S.students,attendance:S.attendance,lessonReqs:(S.lessonReqs||[]).filter(r=>!r.server),branchMembers:S.branchMembers,grades:S.grades,invites:API.on?[]:S.invites||[],ads:S.ads}))}catch(e){}}
 function load(){try{const raw=sessionStorage.getItem(STORE_KEY);if(!raw)return false;const v=JSON.parse(raw);if(v.srv){delete v.srv;seed()}Object.assign(S,v);return true}catch(e){return false}}
 
 // ---------- 유틸 ----------
@@ -1627,6 +1624,18 @@ function famBox(st){const K=myKids(),wk=addDays(today(),-7),cl=new Set(K.flatMap
     <div class="stat"><b>${cl}<small>개</small></b><span>다니는 수업</span></div>
     <div class="stat"><b>${rq}<small>건</small></b><span>진행 중인 수업 요청</span></div>
     <div class="stat"><b>${ab}<small>회</small></b><span>최근 7일 결석</span></div></div>`}
+// 광고: 관리자가 운영 > 광고 관리에서 올린 이미지. 켜져 있고 기간 안이며 보는 사람이 대상일 때만, 순서대로 5개까지 (서버 모드는 서버가 골라 준다)
+const AD_TO=[['guest','로그인 전 첫 화면'],['academy','원장'],['teacher','강사'],['student','학생'],['parent','학부모']],AD_MAX=5;
+const adState=a=>!a.on?'꺼 둠':a.end<today()?'기간 끝':a.start>today()?'예약됨':'보이는 중';
+const liveAds=who=>API.on?API.ads||[]:(S.ads||[]).filter(a=>adState(a)==='보이는 중'&&a.to.includes(who)).sort((a,b)=>a.sort-b.sort||a.id-b.id).slice(0,AD_MAX);
+const webUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const adSlides=who=>liveAds(who).map(a=>{const u=webUrl(a.link),tag=u?'a':a.sample?'button':'div';
+  return {label:`광고 · ${esc(a.title)}`,ad:true,html:`<${tag} class="adbox" ${u?`href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow sponsored"`:a.sample?'type="button" data-act="ad"':''}>
+   <picture><source media="(max-width:560px)" srcset="${esc(a.mobile)}"><img src="${esc(a.pc)}" alt="${esc(a.title)}" width="1200" height="400" draggable="false"></picture>
+   <span class="adcap"><span class="b warn">광고</span><b class="t">${esc(a.advertiser)}</b><span class="t adv">${esc(a.title)}</span>${u||a.sample?`<span class="go">자세히 보기${ic('external-link')}</span>`:''}</span></${tag}>`}});
+// 샘플 모드의 예시 광고 그림
+function sampleAdImg(m){const w=m?800:1200,h=m?600:400,bk=(x,y,c,n)=>`<g transform="translate(${x} ${y})"><rect width="130" height="180" rx="8" fill="${c}"/><rect width="10" height="180" fill="#000" opacity=".15"/><text x="24" y="38" font-size="15" opacity=".8">중학 수학</text><text x="24" y="66" font-size="21">한걸음</text><text x="106" y="162" font-size="42" text-anchor="end">${n}</text></g>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="800"><rect width="${w}" height="${h}" fill="#EEF2FD"/><g fill="#191F28"><text x="${m?48:72}" y="${m?96:138}" font-size="${m?44:46}">2027 한걸음 개념 수학</text><text x="${m?48:72}" y="${m?156:200}" font-size="${m?44:46}">학원 단체 주문 <tspan fill="#2457E6">20% 할인</tspan></text><text x="${m?48:72}" y="${m?214:262}" font-size="24" font-weight="500" fill="#4E5968">교사용 지도서와 단원평가 파일을 함께 드려요</text></g><g fill="#fff">${m?bk(176,330,'#2457E6',1)+bk(336,330,'#191F28',2)+bk(496,330,'#0E9F6E',3):bk(690,110,'#2457E6',1)+bk(850,110,'#191F28',2)+bk(1010,110,'#0E9F6E',3)}</g></svg>`)}
 function heroSlides(st){
   return [
    {label:'서당 동행 소개',html:`<div class="hcopy"><span class="eyebrow"><i></i>${st.consult+st.settling?`지금 ${st.consult+st.settling}건의 매칭이 진행 중이에요`:'봉담·화성에서 학원과 강사를 연결해요'}</span>
@@ -1635,17 +1644,7 @@ function heroSlides(st){
     <div class="cta"><button class="btn" data-act="pub" data-to="signup" data-role="academy">${ic('school')}학원으로 시작하기</button>
      <button class="btn sec" data-act="pub" data-to="signup" data-role="teacher">${ic('graduation-cap')}강사로 시작하기</button></div></div>
     <div class="hvis d-only">${liveBox(st)}</div>`},
-   {label:'광고 · 한걸음 개념 수학',ad:true,html:`<div class="hcopy"><span class="eyebrow ad"><b>광고</b>샘플교육 · 학원 교재</span>
-    <h1>2027 한걸음 개념 수학,<br>학원 단체 주문 <em>20% 할인</em></h1>
-    <p>중1~중3 개념서에 교사용 지도서와 단원평가 문항 파일을 함께 드려요. 서당 동행 제휴 학원 전용 혜택이에요.</p>
-    <div class="minibooks m-only" aria-hidden="true"><i>중1</i><i>중2</i><i>중3</i><span>단체가 12,800원부터</span></div>
-    <div class="cta"><button class="btn" data-act="ad">${ic('book-open')}교재 살펴보기</button></div>
-    <p class="adnote">가상의 출판사·교재로 만든 샘플 광고예요.</p></div>
-    <div class="hvis d-only"><div class="books" aria-hidden="true">
-     <span class="price"><s>16,000원</s> 12,800원</span><span class="perk">${ic('gift')}교사용 지도서 포함</span>
-     <div class="book"><small>중학 수학</small>한걸음<br>개념 수학<b>1</b></div>
-     <div class="book"><small>중학 수학</small>한걸음<br>개념 수학<b>2</b></div>
-     <div class="book"><small>중학 수학</small>한걸음<br>개념 수학<b>3</b></div></div></div>`},
+   ...adSlides('guest'),
    {label:'강사님께',html:`<div class="hcopy"><span class="eyebrow"><i></i>강사님께</span>
     <h1>근무조건이 확인된 학원만<br><em>먼저 만나요.</em></h1>
     <p>급여 지급일, 수업 시수, 수업 외 업무를 서당이 먼저 확인해요. 연락처는 내가 수락한 학원에만 공개됩니다.</p>
@@ -1985,7 +1984,7 @@ const quiet=()=>!document.hidden&&!writing()&&!S.checkout&&!S.receipt&&!S.refund
 function detKeys(){const n={};return [...document.querySelectorAll('main details')].map(d=>{const k=(d.querySelector('summary')||d).textContent.trim()+'|'+((d.querySelector('[data-id]')||{dataset:{}}).dataset.id||'');n[k]=(n[k]||0)+1;return [k+'#'+n[k],d]})}
 async function fresh(gap){
   if(!API.on||!S.user||freshOn||document.hidden||navigator.onLine===false||tempPw()||termsDue()||Date.now()-freshAt<gap)return;
-  freshOn=true;const who=S.user.loginId,sig=()=>JSON.stringify([S,API.board]),a=sig();
+  freshOn=true;const who=S.user.loginId,sig=()=>JSON.stringify([S,API.board,API.ads]),a=sig();
   try{await fetch('api/health',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw 0});await brSync();await supSync();await workSync();if(sig()!==a)freshDue=true}catch(e){}
   freshOn=false;freshAt=Date.now();
   if(freshDue&&S.user&&S.user.loginId===who&&quiet()){freshDue=false;const open=new Map(detKeys().map(([k,d])=>[k,d.open])),y=scrollY;render();detKeys().forEach(([k,d])=>{if(open.has(k))d.open=open.get(k)});window.scrollTo(0,y)}
@@ -2468,7 +2467,7 @@ function roleNotis(u,add){
 // 로그인 후 홈 (원장·강사): 공개 메인처럼 소식·광고 슬라이드 + 바로가기 + 공지·이벤트 + 지역 현황. 할 일은 '대시보드' 탭
 function memberSlides(st){
   const u=S.user, ac=u.role==='academy', fam=VIEW_ROLE[u.role]==='family', club=CLUBS[u.role], who=ac?(myAcademy()||{}).name:u.name;
-  const ad=fam?[]:heroSlides(st).filter(x=>x.ad); // 지금 광고는 제휴 학원용이라 학부모·학생에게는 보이지 않는다
+  const ad=adSlides(u.role);
   const hello=fam?{label:'환영해요',html:`<div class="hcopy"><span class="eyebrow"><i></i>${esc(who||'')}님, 반가워요</span>
     <h1>시범강의 평가를 거친 강사에게<br><em>수업을 요청하세요.</em></h1>
     <p>서당이 직접 평가한 강사 ${st.verifiedCount}명 중에서 과목·학년·지역에 맞는 강사를 찾을 수 있어요. 수업 장소는 강사와 정하고 출결도 바로 확인해요.</p>
@@ -3202,6 +3201,7 @@ function seedSupport(){
   S.notices=[{id:1,title:'서당 동행 테스트 서비스 안내',body:'지금은 봉담·화성 지역 학원과 강사를 대상으로 테스트 중이에요. 화면의 데이터는 가상 샘플이고, 결제는 토스페이먼츠 테스트 결제라 실제로 청구되지 않아요.',to:'all',pinned:true,at:ago(6),by:'관리자1'},
     {id:2,title:'11월 원장 라운드테이블 신청을 받아요',body:'원장 클럽 회원은 클럽 화면에서 이달의 프로그램을 신청할 수 있어요. 자리가 한정돼 있어 서당이 확인 후 확정해 드려요.',to:'academy',pinned:false,at:ago(2),by:'관리자1'},
     {id:3,title:'시범강의 평가 일정 안내',body:'검증을 신청한 강사님께 평가 일정을 순서대로 안내하고 있어요. 평가 일정은 알림과 검증 화면에서 확인할 수 있어요.',to:'teacher',pinned:false,at:ago(1),by:'운영담당1'}];
+  S.ads=[{id:1,advertiser:'샘플교육',title:'2027 한걸음 개념 수학, 학원 단체 주문 20% 할인',link:'',sample:true,start:addDays(today(),-7),end:addDays(today(),30),to:['guest','academy','teacher'],sort:1,on:true,pc:sampleAdImg(),mobile:sampleAdImg(1),by:'관리자1'}];
   S.inquiries=[{id:1,loginId:'원장1',cat:'결제·환불',title:'열람권 결제 영수증을 세금계산서로 받을 수 있나요?',text:'학원 경비 처리를 위해 세금계산서가 필요해요.',at:ago(3),status:'답변 완료',answer:'실결제로 전환되면 결제 내역에서 세금계산서를 신청할 수 있어요. 지금은 테스트 결제라 발행되지 않아요.',answeredBy:'운영담당1',answeredAt:ago(2)},
     {id:2,loginId:'강사3',cat:'계정',title:'휴대폰 번호가 바뀌었어요',text:'새 번호로 알림을 받고 싶어요.',at:ago(0.5),status:'답변 대기',answer:''}];
   S.notiRead={};
@@ -3512,13 +3512,14 @@ function mxDetail(){
   <div class="card"><h3>주별 추이 <span class="muted" style="font-size:13px;font-weight:500">최근 12주 · 월요일 시작</span></h3>${vals.length?wk:'<p class="muted">아직 기록이 없어요. 상태 숫자는 매일 밤 기록이 쌓이면 보여요.</p>'}</div>
   ${bd}${rows}`}
 // ---------- 관리자 '운영' 탭: 회원 관리(M-17) · 역할 부여(T-15) · 공지 작성(M-18) · 결제·환불(M-12) · 접속 기록(M-23) · 권한 ----------
-const OPS=[['members','회원 관리','users'],['staff','역할 부여','user-cog'],['branches','지점 관리','building-2'],['notices','공지 관리','megaphone'],['refunds','결제·환불','receipt'],['logs','접속 기록','scroll-text'],['perm','권한 범위','shield']];
+const OPS=[['members','회원 관리','users'],['staff','역할 부여','user-cog'],['branches','지점 관리','building-2'],['notices','공지 관리','megaphone'],['ads','광고 관리','gallery-horizontal-end'],['refunds','결제·환불','receipt'],['logs','접속 기록','scroll-text'],['perm','권한 범위','shield']];
 async function loadOps(kind){
   if(!API.on)return;API.cache=API.cache||{};
   try{if(kind==='members')API.cache.accounts=await api('admin/accounts'+(S.memQ?'?q='+encodeURIComponent(S.memQ):''));
     if(kind==='logs')API.cache.logs=await api(`admin/access-logs?limit=${S.logN||150}${S.logQ?'&loginId='+encodeURIComponent(S.logQ):''}`);
     if(kind==='staff'){API.cache.staff=await api('admin/staff');API.cache.invites=await api('admin/staff-invites')}
     if(kind==='branches')API.cache.staff=await api('admin/staff');
+    if(kind==='ads'){API.cache.err='';API.cache.ads=await api('admin/ads')}
     if(kind==='refunds'){S.purchases=payRows(await api('admin/payments'),true); // 누를 때마다 새로 받은 목록을 보여 준다 (예전에는 받아 놓고 화면은 5분 전 목록이었다)
       const req=S.purchases.filter(p=>p.server&&p.refund&&p.refund.status==='requested');
       API.cache.quotes=Object.fromEntries(await Promise.all(req.map(async p=>[p.orderId,await api(`admin/payments/${encodeURIComponent(p.orderId)}/refund-quote`).catch(()=>null)])))}}catch(e){API.cache.err=e.message}
@@ -3526,7 +3527,7 @@ async function loadOps(kind){
 }
 const ACT_LABEL={login_2fa_fail:'2단계 인증번호 틀림',totp_enable:'2단계 인증 켬',totp_disable:'2단계 인증 끔',totp_recovery:'복구 코드 새로 발급',admin_totp_reset:'2단계 인증 해제(관리자)',terms_agree:'약관 재동의',retention_purge:'보관 기간 지난 기록 정리',academy_form:'근무조건 확인서 제출',academy_approve:'제휴 승인',academy_hold:'제휴 보류',biz_check:'사업자 진위확인',academy_update:'학원 정보 고침',teacher_profile:'강사 프로필 저장',verify_apply:'검증 신청',doc_upload:'서류 등록',doc_delete:'서류 삭제',doc_view:'서류 열람',eval_correction:'평가 정정 요청',eval_schedule:'평가 일정 배정',evaluation:'검증 평가 저장',profile_unlock:'프로필 열람',
   request_create:'채용요청 등록',request_update:'채용요청 수정',request_close:'채용요청 마감',match_leave:'근무 끝',match_apply:'매칭 신청',match_accept:'매칭 수락',match_decline:'매칭 거절',match_consult:'상담 시작',match_hire:'채용 확정',match_hire_date:'입사일 고침',match_rerecommend:'재추천',match_result:'30일 결과',check_send:'점검 알림',check_reply:'점검 응답',check_action:'점검 조치 기록',
-  complaint:'민원 접수',complaint_done:'민원 처리',work_log:'업무 기록',club_join:'클럽 가입(데모)',club_apply:'클럽 신청',club_cancel:'클럽 신청 취소',first_admin:'첫 관리자 생성',club_file_add:'클럽 자료 올림',club_file_delete:'클럽 자료 삭제',club_apply_cancel:'클럽 신청 취소',club_event:'클럽 프로그램 등록·수정',club_event_status:'클럽 프로그램 상태',club_app_status:'클럽 신청 처리',club_confirm_all:'클럽 일괄 확정',
+  complaint:'민원 접수',complaint_done:'민원 처리',work_log:'업무 기록',club_join:'클럽 가입(데모)',club_apply:'클럽 신청',club_cancel:'클럽 신청 취소',first_admin:'첫 관리자 생성',club_file_add:'클럽 자료 올림',ad_add:'광고 올림',ad_update:'광고 수정',ad_on:'광고 켬',ad_off:'광고 끔',ad_delete:'광고 삭제',club_file_delete:'클럽 자료 삭제',club_apply_cancel:'클럽 신청 취소',club_event:'클럽 프로그램 등록·수정',club_event_status:'클럽 프로그램 상태',club_app_status:'클럽 신청 처리',club_confirm_all:'클럽 일괄 확정',
   child_add:'자녀 등록',child_update:'학생 정보 고침',child_password:'자녀 비밀번호 변경',child_link:'자녀 연결',child_link_fail:'자녀 연결 실패',consent_withdraw:'자녀 연결 해제·동의 철회',
   booking_request:'강의실 예약 요청',booking_approve:'예약 승인',booking_reject:'예약 거절',booking_cancel:'예약 취소',booking_branch:'지점 일정 등록',lesson_request:'수업 요청',lesson_accept:'수업 요청 수락',lesson_decline:'수업 요청 거절',lesson_confirm:'수업 확정',lesson_end:'수업 종료',lesson_cancel:'수업 요청 취소',room_update:'강의실 수정',branch_apply:'소속 신청',branch_member_approved:'소속 승인',branch_member_rejected:'소속 거절',branch_member_released:'소속 해제',room_add:'강의실 추가',attendance_set:'출결 기록',attendance_clear:'출결 지움',lesson_class:'수업 만들기',class_update:'수업 시간·장소 바꿈',grade_add:'성적 등록',grade_delete:'성적 삭제',
 notice_create:'공지 게시',notice_pin:'공지 고정 변경',notice_delete:'공지 삭제',inquiry_create:'1:1 문의 접수',inquiry_answer:'1:1 문의 답변',login:'로그인',login_fail:'로그인 실패',locked:'계정 잠김',login_blocked:'정지 계정 로그인 시도',logout:'로그아웃',signup:'가입',find_id:'아이디 찾기',password_reset:'비밀번호 재설정',password_change:'비밀번호 변경',profile_change:'이름 변경',phone_change:'휴대폰 변경',consent_change:'수신 동의 변경',withdraw:'탈퇴',admin_status:'계정 상태 변경',admin_unlock:'잠금 해제',role_grant:'역할 부여',branch_assign:'담당 지점 변경',role_revoke:'권한 회수',invite_create:'초대 링크 생성',invite_cancel:'초대 링크 취소',invite_signup:'초대 링크로 가입',branch_create:'지점 등록',branch_update:'지점 수정',admin_temp_password:'임시 비밀번호 발급',role_restore:'권한 복구',admin_temp_password:'임시 비밀번호 발급',consent_remind:'수신 동의 확인 안내',consent_keep:'수신 동의 유지',admin_consent_remind:'수신 동의 안내 발송',admin_view_accounts:'회원 목록 조회',payment:'결제',refund_request:'환불 요청',refund_approve:'환불 승인',refund_reject:'환불 거절'};
@@ -3538,6 +3539,7 @@ function opsView(){
    <div class="chips" style="margin-bottom:16px">${OPS.map(([x,t,i])=>`<button class="fchip ${x===k?'on':''}" data-act="ops" data-k="${x}">${ic(i)}${t}</button>`).join('')}</div>`;
   if(k==='staff')return head+inviteView()+staffView();
   if(k==='branches')return head+branchAdminView();
+  if(k==='ads')return head+adAdminView();
   if(k==='members'){
     if(API.on&&!c.accounts){loadOps('members');return head+'<div class="card"><p class="muted">불러오는 중…</p></div>'}
     const rows=API.on?c.accounts:S.accounts.filter(a=>!S.memQ||a.loginId.includes(S.memQ)||a.name.includes(S.memQ)).map(a=>({loginId:a.loginId,role:a.role,roleLabel:ROLE_NAME[a.role],name:a.status==='deleted'?'탈퇴 회원':a.name,phone:maskPh(a.phone),status:a.status||'active',statusReason:a.statusReason,locked:false,joined:'',marketing:!!(a.consent||{}).marketing,twoFactor:!!a.totp}));
@@ -3621,6 +3623,67 @@ function inviteView(){
      :`<p class="muted" style="margin:12px 0 0">${f==='open'?'대기 중인 초대가 없어요.':'아직 만든 초대가 없어요.'}</p>`}</div>`;
 }
 // 지점(가맹점) 등록·수정 (관리자). 강의실·요금은 지점 관리자가 '강의실 관리'에서 정한다
+// 광고 관리 (관리자 전용): 첫 화면·홈 슬라이드에 나오는 이미지 광고. 서버 모드는 /api/admin/ads
+Object.assign(BADGE_TONE,{'보이는 중':'ok','예약됨':'info','기간 끝':'mute','꺼 둠':'mute'});
+const AD_IMG_MAX=3*1024*1024,AD_SIZE={pc:[1200,400,'monitor','PC용 이미지'],mobile:[800,600,'smartphone','휴대폰용 이미지']};
+const adRows=()=>API.on?(API.cache||{}).ads||[]:(S.ads||[]).slice().sort((a,b)=>a.sort-b.sort||a.id-b.id);
+function adAdminView(){
+  const c=API.cache||{};
+  if(API.on&&!c.ads){if(c.err)return `<div class="card"><p class="muted">광고 목록을 받지 못했어요: ${esc(c.err)}</p><button class="btn sm sec" data-act="ops" data-k="ads">다시 시도</button></div>`;loadOps('ads');return '<div class="card"><p class="muted">불러오는 중…</p></div>'}
+  const list=adRows(),cur=S.adEdit&&S.adEdit!=='new'?list.find(a=>a.id===S.adEdit):null,open=S.adEdit==='new'||!!cur,P=pgOwn('ad',list);
+  const img=k=>{const [w,h,i,t]=AD_SIZE[k];return `<div><label for="ad-${k}" class="adlab">${ic(i)}${t}</label><input id="ad-${k}" type="file" name="${k}" accept=".jpg,.jpeg,.png" data-adimg="${k}" ${cur?'':'required'}>
+    <p class="muted" style="margin:6px 0 0" data-adnote="${k}">가로 ${w.toLocaleString()} × 세로 ${h}픽셀 권장${cur?' · 고르지 않으면 지금 이미지를 그대로 써요':''}</p><span class="adimg ${k}" data-adpre="${k}" ${cur?'':'hidden'}><img src="${cur?esc(cur[k]):''}" alt="${t} 미리보기"></span></div>`};
+  const form=open?`<div class="card"><h3>${cur?'광고 수정':'새 광고'}</h3><form data-form="ad-save" data-id="${cur?cur.id:''}">
+    <div class="grid g2 tight one-m"><div><label for="ad-a">광고주 이름</label><input id="ad-a" type="text" name="advertiser" required maxlength="40" value="${esc(cur?cur.advertiser:'')}" placeholder="예: 한걸음교육"></div>
+     <div><label for="ad-t">광고 제목</label><input id="ad-t" type="text" name="title" required maxlength="60" value="${esc(cur?cur.title:'')}" placeholder="예: 새 학기 교재 단체 주문 할인"></div></div>
+    <label for="ad-l">누르면 열릴 주소 (선택)</label><input id="ad-l" type="text" inputmode="url" autocapitalize="off" spellcheck="false" name="link" maxlength="500" value="${esc(cur?cur.link:'')}" placeholder="https://">
+    <div class="grid g3 tight one-m"><div><label for="ad-s">시작일</label><input id="ad-s" type="date" name="start" required value="${cur?cur.start:today()}"></div>
+     <div><label for="ad-e">종료일</label><input id="ad-e" type="date" name="end" required value="${cur?cur.end:addDays(today(),30)}"></div>
+     <div><label for="ad-n">순서 (작을수록 먼저)</label><input id="ad-n" type="number" name="sort" required min="1" max="99" value="${cur?cur.sort:Math.min(99,Math.max(0,...list.map(a=>a.sort))+1)}"></div></div>
+    <fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:700;font-size:14px;padding:0">보여 줄 대상</legend><div class="brchk">${AD_TO.map(([k,t])=>`<label class="chk"><input type="checkbox" name="to" value="${k}" ${(cur?cur.to:['guest','academy','teacher']).includes(k)?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+    <div class="grid g2 tight one-m">${img('pc')}${img('mobile')}</div>
+    <p class="muted" style="margin:12px 0 0">JPG·PNG, 한 장에 3MB까지 올릴 수 있어요. '광고' 표시와 광고주 이름은 이미지 아래에 자동으로 붙어요.</p>
+    <p class="err" role="alert" data-aderr hidden style="color:var(--bad-text);font-weight:700;margin:12px 0 0"></p>
+    <div class="row" style="margin-top:14px"><button class="btn">${cur?'저장':'올리기'}</button><button type="button" class="btn sec" data-act="ad-edit" data-id="">취소</button></div></form></div>`:'';
+  const toT=a=>a.to.length===AD_TO.length?'모두':AD_TO.filter(([k])=>a.to.includes(k)).map(x=>x[1]).join(', ');
+  return `${form}<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">광고 ${list.length}</h3>${open?'':`<button class="btn sm" data-act="ad-edit" data-id="new">${ic('image-plus')}광고 올리기</button>`}</div>
+   <p class="muted" style="margin:8px 0 0">첫 화면과 홈 위쪽 슬라이드에 나와요. 종료일이 지나면 저절로 내려가고, 보이는 광고가 없으면 광고 칸도 사라져요. 한 화면에는 순서대로 ${AD_MAX}개까지 보여요.</p>
+   ${list.length?`<ul class="adlist">${P.rows.map(a=>{const st=adState(a);return `<li class="${st==='보이는 중'?'':'off'}"><img src="${esc(a.pc)}" alt=""><div class="inf"><span>${badge(st)} <b>${esc(a.title)}</b></span>
+     <span class="muted">${esc(a.advertiser)} · ${a.start} ~ ${a.end} · 순서 ${a.sort}</span><span class="muted">대상: ${toT(a)}</span>${webUrl(a.link)?`<a class="lnk" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(a.link.length>60?a.link.slice(0,60)+'…':a.link)}</a>`:'<span class="muted">연결 주소 없음</span>'}</div>
+     <div class="row"><button class="btn sm sec" data-act="ad-on" data-id="${a.id}">${ic(a.on?'eye-off':'eye')}${a.on?'끄기':'켜기'}</button><button class="btn sm sec" data-act="ad-edit" data-id="${a.id}">수정</button><button class="btn sm sec" data-act="ad-del" data-id="${a.id}">삭제</button></div></li>`}).join('')}</ul>${P.more}`:'<p class="muted" style="margin:14px 0 0">올린 광고가 없어요.</p>'}</div>`;
+}
+// 고른 이미지를 바로 보여 주고, 권장 비율과 다르면 알려 준다
+function adPick(input){const k=input.dataset.adimg,f=input.files&&input.files[0],box=input.form.querySelector(`[data-adpre="${k}"]`),note=input.form.querySelector(`[data-adnote="${k}"]`),[w,h]=AD_SIZE[k];
+  if(!f){return}
+  const url=URL.createObjectURL(f),im=box.querySelector('img');box.hidden=false;
+  im.onload=()=>{const r=im.naturalWidth/im.naturalHeight,ok=Math.abs(r/(w/h)-1)<.03;note.textContent=`고른 이미지 ${im.naturalWidth.toLocaleString()} × ${im.naturalHeight.toLocaleString()}픽셀 · ${fmtSize(f.size)}${ok?'':` · 권장 비율(${w.toLocaleString()} × ${h})과 달라 가장자리에 빈 곳이 생겨요`}`;URL.revokeObjectURL(url)};
+  im.onerror=()=>{box.hidden=true;note.textContent='이미지를 열 수 없어요. JPG나 PNG 파일로 다시 골라 주세요.';URL.revokeObjectURL(url)};im.src=url}
+// 샘플 모드: 올린 이미지를 줄여 이 브라우저에만 담는다
+const adShrink=(f,w)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,w/im.naturalWidth),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('이미지를 열 수 없어요. JPG나 PNG 파일로 다시 골라 주세요.'))};im.src=u});
+async function adSave(f,fd){
+  const id=+f.dataset.id||0,btn=f.querySelector('button.btn'),err=f.querySelector('[data-aderr]'),v={advertiser:(fd.get('advertiser')||'').trim(),title:(fd.get('title')||'').trim(),link:(fd.get('link')||'').trim(),start:fd.get('start'),end:fd.get('end'),sort:+fd.get('sort'),to:fd.getAll('to')};
+  const file=k=>{const x=fd.get(k);return x&&x.size?x:null};
+  // 잘못된 칸이 있으면 화면을 다시 그리지 않는다: 고른 이미지가 지워지지 않게
+  try{err.hidden=true;btn.disabled=true;
+    if(!v.advertiser||!v.title)throw new Error('광고주 이름과 광고 제목을 적어 주세요');
+    if(v.link&&!webUrl(v.link))throw new Error('연결 주소는 https:// 로 시작하는 웹 주소로 적어 주세요');
+    if(v.end<v.start)throw new Error('종료일이 시작일보다 빨라요');
+    if(!id&&v.end<today())throw new Error('종료일이 이미 지났어요');
+    if(!v.to.length)throw new Error('보여 줄 대상을 한 곳 이상 골라 주세요');
+    for(const k of ['pc','mobile']){const x=file(k),t=AD_SIZE[k][3];if(!x){if(!id)throw new Error(`${t}를 골라 주세요`);continue}
+      if(!/\.(jpe?g|png)$/i.test(x.name))throw new Error(`${t}는 JPG나 PNG로 올려 주세요`);if(x.size>AD_IMG_MAX)throw new Error(`${t}는 3MB 이하로 올려 주세요`)}
+    if(API.on){const up=new FormData();for(const k of ['advertiser','title','link','start','end','sort'])up.append(k,v[k]);v.to.forEach(x=>up.append('to',x));for(const k of ['pc','mobile'])if(file(k))up.append(k,file(k));
+      await api(id?`admin/ads/${id}`:'admin/ads',{method:'POST',body:up});API.cache.ads=null}
+    else{const im={};for(const k of ['pc','mobile'])if(file(k))im[k]=await adShrink(file(k),AD_SIZE[k][0]);
+      let a=S.ads.find(x=>x.id===id);if(!a){a={id:Math.max(0,...S.ads.map(x=>x.id))+1,on:true,by:S.user.loginId};S.ads.push(a)}Object.assign(a,v,im);if(v.link)delete a.sample;log(actor(),`광고 ${id?'수정':'올림'}: ${v.title}`)}
+    const st=adState({...v,on:id?(adRows().find(x=>x.id===id)||{on:true}).on:true});S.adEdit=null;S.flash=id?'광고를 저장했어요.':st==='예약됨'?`광고를 올렸어요. ${v.start}부터 보여요.`:'광고를 올렸어요. 지금부터 보여요.';render();window.scrollTo(0,0)}
+  catch(e){if(!f.isConnected){S.flash=e.message;S.flashType='err';render();return}btn.disabled=false;err.textContent=e.message;err.hidden=false;err.scrollIntoView({block:'center'})}}
+async function adDo(a,id){const x=adRows().find(r=>r.id===id);if(!x)return;
+  if(a==='ad-del'&&!confirm(`'${x.title}' 광고를 삭제할까요?\n이미지까지 지워지고 되돌릴 수 없어요. 잠깐 내리려면 '끄기'를 눌러 주세요.`))return;
+  try{if(API.on)await api(a==='ad-del'?`admin/ads/${id}`:`admin/ads/${id}/on`,a==='ad-del'?{method:'DELETE'}:{method:'POST',body:{on:!x.on}});
+    else{if(a==='ad-del')S.ads=S.ads.filter(r=>r.id!==id);else S.ads.find(r=>r.id===id).on=!x.on;log(actor(),`광고 ${a==='ad-del'?'삭제':x.on?'끔':'켬'}: ${x.title}`)}
+    if(S.adEdit===id)S.adEdit=null;S.flash=a==='ad-del'?'광고를 삭제했어요.':x.on?'광고를 껐어요. 화면에서 바로 사라져요.':adState({...x,on:true})==='보이는 중'?'광고를 켰어요.':adState({...x,on:true})==='예약됨'?`광고를 켰어요. ${x.start}부터 보여요.`:'광고를 켰지만 기간이 끝나 보이지 않아요. 종료일을 고쳐 주세요.'}
+  catch(e){S.flash=e.message;S.flashType='err'} if(API.on)API.cache.ads=null;render()}
 function branchAdminView(){
   if(API.on&&!(API.cache||{}).staff){loadOps('branches');return '<div class="card"><p class="muted">불러오는 중…</p></div>'}
   const e=S.brEdit, list=S.branches||[], cur=e&&e!=='new'?brOf(e):null;
@@ -3718,7 +3781,7 @@ async function staffAct(a,loginId){
 const wkOn=()=>API.on&&S.user&&!tempPw();
 // 공개 화면(로그인 전 샘플 계정 목록·구인 학원)은 샘플 데이터를 쓰므로, 로그아웃하면 서버에서 받은 학원·강사를 샘플로 되돌린다
 // 서버에서 받은 회원·학생 자료를 메모리에서 지운다: 한 기기를 여럿이 쓸 때 앞사람 것이 남지 않게 (docs/21 handover)
-function wipeSrv(){if(!API.srv)return;['students','classes','bookings','attendance','lessonReqs','branchMembers','grades','inquiries','accounts','logs','notices'].forEach(k=>{if(Array.isArray(S[k]))S[k]=[]});S.attendance={};SRV.names={};SRV.tinfo={}}
+function wipeSrv(){if(!API.srv)return;['students','classes','bookings','attendance','lessonReqs','branchMembers','grades','inquiries','accounts','logs','notices'].forEach(k=>{if(Array.isArray(S[k]))S[k]=[]});S.attendance={};SRV.names={};SRV.tinfo={};API.ads=null}
 function workReset(){wipeSrv();WK.files=null;if(WK.sample){S.academies=WK.sample.academies;S.teachers=WK.sample.teachers;S.requests=WK.sample.requests;S.matches=WK.sample.matches;if(WK.sample.memberships)['memberships','clubEvents','clubApply','complaints'].forEach(k=>S[k]=WK.sample[k]);if(WK.sample.purchases)S.purchases=WK.sample.purchases;WK.sample=null}}
 // 서버 결제 → 화면 모양 (업무 동기화와 관리자 '결제·환불'이 같이 쓴다)
 const payRows=(pays,staff)=>pays.map(p=>{const login=p.loginId||S.user.loginId,acc=S.accounts.find(a=>a.loginId===login)||{};
@@ -3754,6 +3817,7 @@ const noticeFromSrv=n=>({id:n.id,title:n.title,body:n.body,to:n.audience,pinned:
 const inqFromSrv=q=>({id:q.id,loginId:q.loginId,cat:q.category,title:q.title,text:q.body,at:q.createdAt,status:q.statusLabel,answer:q.answer||'',answeredBy:q.answeredBy||'',answeredAt:q.answeredAt||'',name:q.name||''});
 async function supSync(){if(!API.on)return;
   try{API.board=await api('public/board')}catch(e){} // 공개 현황 (pubStats)
+  try{API.ads=await api('public/ads')}catch(e){} // 보는 사람에게 맞는 광고
   try{S.notices=(await api('notices')).map(noticeFromSrv)}catch(e){}
   if(S.user&&!tempPw())try{S.inquiries=(await api(STAFF.includes(S.user.role)?'inquiries':'inquiries/mine')).map(inqFromSrv)}catch(e){}}
 const pubSync=()=>{if(!S.user)supSync().then(()=>{if(!S.user&&S.pub!=='login')render()})}; // 나간 뒤에는 누구나 보는 공지만 다시 받는다
@@ -3951,6 +4015,7 @@ const SUBMITS={
     S.staffEdit=null;log(actor(),`${loginId} ${mode==='restore'?'권한 복구':'담당 지점 변경'} · ${brNames(branchIds)}`);
     S.flash=mode==='restore'?`${loginId} 계정을 다시 쓸 수 있게 했어요.`:`${loginId}의 담당 지점을 바꿨어요.`}
   catch(e){S.flash=e.message;S.flashType='err'} render()},
+ 'ad-save':(f,fd)=>adSave(f,fd),
  'club-up':(f,fd)=>{const file=fd.get('file');if(!file||!file.size){S.flash='파일을 골라 주세요.';S.flashType='err';render();return}
   if(file.size>DOC_MAX){S.flash='파일 크기는 10MB 이하여야 해요.';S.flashType='err';render();return}
   const up=new FormData();up.append('club',f.dataset.k);up.append('title',(fd.get('title')||'').trim());up.append('file',file);f.querySelector('button').disabled=true;wkDo('club/files',{method:'POST',body:up},'자료를 올리고 이용 중인 회원에게 알렸어요.')},
@@ -4010,6 +4075,8 @@ document.addEventListener('click',e=>{
     (async()=>{try{const id=+el.dataset.id;if(API.on){await api(`admin/staff-invites/${id}/cancel`,{method:'POST'});API.cache.invites=await api('admin/staff-invites')}
       else{const i=(S.invites||[]).find(x=>x.id===id);if(i)i.canceled=true}log(actor(),`초대 #${el.dataset.id} 취소`);S.flash='초대 링크를 취소했어요.'}catch(e){S.flash=e.message;S.flashType='err'}render()})();return}
   if(a==='log-more'){S.logN=500;loadOps('logs');return}
+  if(a==='ad-edit'){S.adEdit=el.dataset.id==='new'?'new':+el.dataset.id||null;render();window.scrollTo(0,0);return}
+  if(a==='ad-on'||a==='ad-del'){adDo(a,+el.dataset.id);return}
   if(a==='br-edit'){S.brEdit=el.dataset.id==='new'?'new':el.dataset.id?+el.dataset.id:null;render();window.scrollTo(0,0);return}
   if(a==='staff-revoke'||a==='staff-restore'||a==='staff-temp'){staffAct(a,el.dataset.id2);return}
   if(a==='club-pub'){S.next=el.dataset.club;S.pub='login';replaceNext=false;render();window.scrollTo(0,0);return}
@@ -4038,7 +4105,7 @@ document.addEventListener('click',e=>{
   else if(a==='noti-set'){S.noti=false;S.sub='me-notify';if(API.on)loadMe();window.scrollTo(0,0)}
   else if(a==='refund-open'){S.refundOpen=el.dataset.order;S.receipt=null}
   else if(a==='refund-close'){S.refundOpen=null}
-  else if(a==='ops'){S.ops=el.dataset.k;S.listMore=0;S.staffNew=null;S.staffEdit=null;if(API.cache){API.cache[{members:'accounts',logs:'logs',refunds:'payments',staff:'staff'}[S.ops]]=null;if(S.ops==='refunds'){API.cache.quotes=null;API.cache.err=''}}}
+  else if(a==='ops'){S.ops=el.dataset.k;S.listMore=0;S.staffNew=null;S.staffEdit=null;if(API.cache){API.cache[{members:'accounts',logs:'logs',refunds:'payments',staff:'staff',ads:'ads'}[S.ops]]=null;S.adEdit=null;API.cache.err='';if(S.ops==='refunds')API.cache.quotes=null}}
   else if(a==='notice-pin'){const n=S.notices.find(x=>x.id===id);n.pinned=!n.pinned;log(actor(),`공지 ${n.pinned?'고정':'고정 해제'}: ${n.title}`)}
   else if(a==='notice-del'){const n=S.notices.find(x=>x.id===id);if(!confirm(`'${n.title}' 공지를 삭제할까요?`))return;S.notices=S.notices.filter(x=>x.id!==id);log(actor(),`공지 삭제: ${n.title}`);S.flash='공지를 삭제했어요.'}
   else if(a==='logout'){workReset();S.noti=false;S.sub=null;API.me=null;API.cache=null;log(actor(),'로그아웃');S.user=null;S.checkout=null;S.pub='home';
@@ -4158,6 +4225,7 @@ document.addEventListener('change',e=>{
   if(e.target.dataset.cam!==undefined){const f=e.target.files&&e.target.files[0];const m=e.target.form&&e.target.form.querySelector('[data-drop] input');
     if(f&&m){const dt=new DataTransfer();dt.items.add(f);m.files=dt.files;showPicked(m)}e.target.value='';return}
   if(e.target.dataset.suRole!==undefined){S.suRole=e.target.value;e.target.form.querySelectorAll('fieldset[data-for]').forEach(fs=>{const on=fs.dataset.for===S.suRole;fs.hidden=!on;fs.disabled=!on});return}
+  if(e.target.dataset.adimg){adPick(e.target);return}
   if(e.target.type==='file'){showPicked(e.target);return}
   if(e.target.dataset.sort!==undefined){S.sort=e.target.value;S.listMore=0;render();return}
   if(e.target.dataset.filter){S.f[e.target.dataset.filter]=e.target.value;S.listMore=0;render()}
